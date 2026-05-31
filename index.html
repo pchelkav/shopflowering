@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Нежный цветочный магазин — букеты с душой и доставкой">
+  <title>Flowering — цветочный магазин</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Nunito:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#home" class="logo" data-nav="home">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">Flowering</span>
+      </a>
+      <button class="burger" id="burger" aria-label="Открыть меню" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="nav">
+        <a href="#home" class="nav__link" data-nav="home">Главная</a>
+        <a href="#catalog" class="nav__link" data-nav="catalog">Каталог</a>
+        <a href="#events" class="nav__link" data-nav="events">События</a>
+        <a href="#reviews" class="nav__link" data-nav="reviews">Отзывы</a>
+        <a href="#favorites" class="nav__link nav__link--badge" data-nav="favorites">
+          Избранное <span class="badge" id="fav-badge">0</span>
+        </a>
+        <a href="#orders" class="nav__link" data-nav="orders">Заказы</a>
+        <a href="#cart" class="nav__link nav__link--badge" data-nav="cart">
+          Корзина <span class="badge" id="cart-badge">0</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Главная -->
+    <section id="page-home" class="page page--active">
+      <div class="hero">
+        <div class="container hero__content">
+          <p class="hero__eyebrow">Цветочный магазин с душой</p>
+          <h1 class="hero__title">Нежность в каждом лепестке</h1>
+          <p class="hero__text">Собираем букеты вручную из свежих цветов и доставляем с заботой — для ваших самых тёплых моментов.</p>
+          <a href="#catalog" class="btn btn--primary" data-nav="catalog">Смотреть каталог</a>
+        </div>
+      </div>
+      <div class="container section">
+        <h2 class="section__title">О нас</h2>
+        <div class="about">
+          <div class="about__text">
+            <p><strong>Flowering</strong> — это маленькая студия, где цветы становятся историей. Мы открылись в 2018 году с простой мечтой: дарить не просто букеты, а настроение — мягкое, светлое, как утренний чай.</p>
+            <p>Каждый букет собирает флорист вручную. Мы работаем только со свежими поставками, бережно упаковываем и доставляем в удобное для вас время. В нашей палитре — нежные пастельные тона, классика и сезонные композиции.</p>
+            <p>Загляните в каталог, добавьте любимое в избранное — и мы поможем сделать ваш день чуть красивее.</p>
+          </div>
+          <div class="about__features">
+            <div class="feature-card">
+              <span class="feature-card__mark" aria-hidden="true"></span>
+              <h3>Свежие цветы</h3>
+              <p>Поставки два раза в неделю</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-card__mark" aria-hidden="true"></span>
+              <h3>Авторская упаковка</h3>
+              <p>Крафт, ленты, открытки</p>
+            </div>
+            <div class="feature-card">
+              <span class="feature-card__mark" aria-hidden="true"></span>
+              <h3>Доставка</h3>
+              <p>По городу в выбранный слот</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Каталог -->
+    <section id="page-catalog" class="page">
+      <div class="container section">
+        <h1 class="page-title">Каталог букетов</h1>
+        <p class="page-subtitle">Выберите букет — добавьте в корзину или сохраните в избранное</p>
+        <div class="filters" id="catalog-filters">
+          <button class="filter-btn filter-btn--active" data-filter="all">Все</button>
+          <button class="filter-btn" data-filter="classic">Классика</button>
+          <button class="filter-btn" data-filter="season">Сезонные</button>
+          <button class="filter-btn" data-filter="premium">Премиум</button>
+        </div>
+        <div class="grid" id="catalog-grid"></div>
+      </div>
+    </section>
+
+    <!-- События -->
+    <section id="page-events" class="page">
+      <div class="container section">
+        <h1 class="page-title">События и акции</h1>
+        <p class="page-subtitle">Скидки, хиты продаж и программа лояльности</p>
+        <div class="events-grid" id="events-content"></div>
+      </div>
+    </section>
+
+    <!-- Отзывы -->
+    <section id="page-reviews" class="page">
+      <div class="container section">
+        <h1 class="page-title">Отзывы</h1>
+        <p class="page-subtitle">Что говорят наши гости — и поделитесь своим впечатлением</p>
+        <div class="reviews-list" id="reviews-list"></div>
+        <form class="review-form card" id="review-form">
+          <h2 class="review-form__title">Оставить отзыв</h2>
+          <div class="form-row">
+            <label for="review-name">Ваше имя</label>
+            <input type="text" id="review-name" required maxlength="50" placeholder="Анна">
+          </div>
+          <div class="form-row">
+            <label>Оценка</label>
+            <div class="stars-input" id="stars-input">
+              <button type="button" class="star-btn" data-star="1" aria-label="1 звезда">★</button>
+              <button type="button" class="star-btn" data-star="2" aria-label="2 звезды">★</button>
+              <button type="button" class="star-btn" data-star="3" aria-label="3 звезды">★</button>
+              <button type="button" class="star-btn" data-star="4" aria-label="4 звезды">★</button>
+              <button type="button" class="star-btn star-btn--active" data-star="5" aria-label="5 звёзд">★</button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label for="review-text">Отзыв</label>
+            <textarea id="review-text" required maxlength="500" rows="4" placeholder="Расскажите о вашем заказе..."></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary">Отправить отзыв</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Избранное -->
+    <section id="page-favorites" class="page">
+      <div class="container section">
+        <h1 class="page-title">Избранное</h1>
+        <p class="page-subtitle">Ваши любимые букеты из каталога</p>
+        <div class="grid" id="favorites-grid"></div>
+        <p class="empty-state" id="favorites-empty">Пока пусто — добавьте букеты из каталога кнопкой «В избранное»</p>
+      </div>
+    </section>
+
+    <!-- Заказы -->
+    <section id="page-orders" class="page">
+      <div class="container section">
+        <h1 class="page-title">Заказы</h1>
+        <p class="page-subtitle">История ваших оформленных заказов</p>
+        <div class="orders-list" id="orders-list"></div>
+        <p class="empty-state" id="orders-empty">У вас пока нет заказов — оформите первый в <a href="#cart" data-nav="cart">корзине</a></p>
+      </div>
+    </section>
+
+    <!-- Корзина -->
+    <section id="page-cart" class="page">
+      <div class="container section">
+        <h1 class="page-title">Корзина</h1>
+        <div class="cart-layout">
+          <div class="cart-items-wrap">
+            <div id="cart-items"></div>
+            <p class="empty-state" id="cart-empty">Корзина пуста — загляните в <a href="#catalog" data-nav="catalog">каталог</a></p>
+          </div>
+          <aside class="cart-summary card" id="cart-summary">
+            <h2>Итого</h2>
+            <p class="cart-summary__total"><span id="cart-total">0</span> ₽</p>
+            <p class="cart-summary__hint" id="cart-count-hint">0 товаров</p>
+          </aside>
+        </div>
+
+        <form class="checkout card" id="checkout-form">
+          <h2 class="checkout__title">Оформление заказа</h2>
+          <p class="checkout__note" id="checkout-disabled">Добавьте товары в корзину, чтобы оформить заказ</p>
+          <fieldset class="checkout__fieldset" id="checkout-fields" disabled>
+            <div class="form-row">
+              <label for="order-address">Адрес доставки</label>
+              <input type="text" id="order-address" required placeholder="г. Москва, ул. Примерная, д. 1, кв. 2">
+            </div>
+            <div class="form-row">
+              <label for="order-phone">Телефон</label>
+              <input type="tel" id="order-phone" required placeholder="+7 (999) 123-45-67" autocomplete="tel">
+              <span class="form-error" id="phone-error" role="alert"></span>
+            </div>
+            <div class="form-row form-row--half">
+              <div>
+                <label for="order-date">Дата доставки</label>
+                <input type="date" id="order-date" required>
+              </div>
+              <div>
+                <label for="order-time">Время доставки</label>
+                <select id="order-time" required>
+                  <option value="">Выберите время</option>
+                  <option value="09:00–12:00">09:00 – 12:00</option>
+                  <option value="12:00–15:00">12:00 – 15:00</option>
+                  <option value="15:00–18:00">15:00 – 18:00</option>
+                  <option value="18:00–21:00">18:00 – 21:00</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <label>Способ оплаты</label>
+              <div class="payment-options">
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="card" checked>
+                  <span>Банковская карта</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="online">
+                  <span>Онлайн (СБП)</span>
+                </label>
+                <label class="payment-option">
+                  <input type="radio" name="payment" value="cash">
+                  <span>Наличными курьеру</span>
+                </label>
+              </div>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">Подтвердить заказ</button>
+          </fieldset>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p class="footer__brand">Flowering</p>
+      <p>© 2026 Цветочный магазин Flowering. С заботой к каждому букету.</p>
+      <p class="footer__contact">+7 (969) 063 75-56 · доставка ежедневно 9:00–21:00</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
